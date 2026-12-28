@@ -89,10 +89,6 @@
                         <span>Log Masuk</span>
                     </button>
                 @endif
-
-                <button type="button" onclick="toggleTheme()" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-amber-400 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center justify-center transition-all" aria-label="Tukar Tema">
-                    <i id="theme-icon" class="fa-solid fa-moon text-xs"></i>
-                </button>
             </div>
         </div>
     </header>

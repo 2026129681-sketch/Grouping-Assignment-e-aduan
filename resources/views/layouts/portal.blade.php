@@ -34,6 +34,7 @@
             body { background: #fff !important; color: #000 !important; }
         }
     </style>
+    <link rel="stylesheet" href="{{ asset('css/sticker.css') }}">
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-[#0d0a1a] dark:text-slate-100 min-h-screen flex flex-col">
 

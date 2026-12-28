@@ -1,0 +1,182 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap');
+
+/* =====================================================================
+   e-Aduan "bold sticker" theme
+   Loaded AFTER Tailwind, so it restyles the existing classes with !important.
+   Palette: yellow page, white cards, thick black outlines, hard offset shadows.
+   ===================================================================== */
+:root {
+    --ink: #111111;
+    --yellow: #FFE45E;
+    --cream: #FFF8D6;
+    --purple: #7F77DD;
+    --purple-hover: #9A94E8;
+    --lilac: #CECBF6;
+    --deep: #3C3489;
+    --red: #E24B4A;
+}
+
+html body {
+    font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif;
+    color: var(--ink);
+}
+
+/* ---------- Page background ---------- */
+html body .bg-slate-50 { background: var(--cream) !important; }
+html body .bg-slate-100 { background: #EEEDFE !important; }
+html body .bg-slate-200 { background: var(--lilac) !important; }
+html body.bg-slate-50 {
+    background-color: var(--yellow) !important;
+    background-image: radial-gradient(rgba(17, 17, 17, 0.18) 1.2px, transparent 1.5px);
+    background-size: 18px 18px;
+}
+
+/* ---------- Outlines, corners and shadows ---------- */
+html body .border { border: 2px solid var(--ink) !important; }
+html body [class*="border-slate-"],
+html body .border-purple-700,
+html body .border-purple-600 { border-color: var(--ink) !important; }
+
+html body .rounded-3xl,
+html body .rounded-2xl { border-radius: 14px !important; }
+html body .rounded-xl { border-radius: 10px !important; }
+html body .rounded-lg { border-radius: 8px !important; }
+
+/* Cards: white boxes get a hard offset shadow like a sticker */
+html body .bg-white.border.rounded-3xl,
+html body .bg-white.border.rounded-2xl { box-shadow: 5px 5px 0 var(--ink) !important; }
+html body .bg-white.border.rounded-xl { box-shadow: 3px 3px 0 var(--ink) !important; }
+html body .shadow-sm, html body .shadow-md, html body .shadow-lg,
+html body .shadow-xl, html body .shadow-2xl { box-shadow: 4px 4px 0 var(--ink) !important; }
+
+/* ---------- Text colours ---------- */
+html body .text-purple-950,
+html body .text-purple-900,
+html body .text-purple-800 { color: var(--ink) !important; }
+html body .text-purple-700,
+html body .text-purple-600 { color: var(--deep) !important; }
+html body .text-amber-600,
+html body .text-amber-700 { color: #854F0B !important; }
+html body .text-slate-500 { color: #444 !important; }
+html body .text-slate-400 { color: #555 !important; }
+
+/* ---------- Top strip: caution tape ---------- */
+html body .h-1\.5.w-full {
+    height: 12px !important;
+    background: repeating-linear-gradient(-45deg, #111 0 12px, #FFE45E 12px 24px) !important;
+    border-bottom: 3px solid var(--ink);
+}
+
+/* ---------- Header ---------- */
+html body header.sticky {
+    background: #fff !important;
+    backdrop-filter: none !important;
+    border-bottom: 3px solid var(--ink) !important;
+}
+html body header.sticky nav a.border-purple-700 { background: var(--yellow); }
+
+/* ---------- Buttons and solid tiles (purple) ---------- */
+html body .bg-purple-800,
+html body .bg-purple-700 { background: var(--purple) !important; color: var(--ink) !important; }
+html body .bg-purple-800 .text-white,
+html body .bg-purple-800.text-white { color: var(--ink) !important; }
+html body .bg-purple-800.text-amber-300 { color: var(--ink) !important; }
+
+html body button.bg-purple-800, html body a.bg-purple-800,
+html body button.bg-amber-400, html body a.bg-amber-400,
+html body button.bg-amber-500, html body a.bg-amber-500 {
+    border: 2px solid var(--ink) !important;
+    box-shadow: 3px 3px 0 var(--ink) !important;
+    font-weight: 800;
+    transition: transform .08s ease, box-shadow .08s ease;
+}
+html body button.bg-purple-800:hover, html body a.bg-purple-800:hover,
+html body button.bg-amber-400:hover, html body a.bg-amber-400:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--ink) !important;
+}
+html body .hover\:bg-purple-700:hover { background: var(--purple-hover) !important; }
+
+html body .bg-amber-400,
+html body .hover\:bg-amber-300:hover { background: var(--yellow) !important; color: var(--ink) !important; }
+
+html body .bg-purple-900,
+html body .bg-purple-950 { background: var(--ink) !important; }
+html body .bg-gradient-to-r { background-image: none !important; background-color: var(--ink) !important; }
+
+/* Other buttons: red / rose actions */
+html body button.bg-rose-600, html body a.bg-rose-600 {
+    border: 2px solid var(--ink) !important;
+    box-shadow: 3px 3px 0 var(--ink) !important;
+    font-weight: 800;
+}
+
+/* ---------- Hero ---------- */
+html body .uitm-hero-pattern {
+    background-color: #534AB7 !important;
+    background-image: none !important;
+    border-top: 3px solid var(--ink);
+    border-bottom: 3px solid var(--ink);
+}
+@media (min-width: 1024px) {
+    html body #top::after {
+        content: "Aduan dalam 24 jam!";
+        position: absolute;
+        right: 6%;
+        top: 22px;
+        padding: 14px 18px;
+        max-width: 130px;
+        text-align: center;
+        font-weight: 800;
+        font-size: 14px;
+        line-height: 1.15;
+        color: #fff;
+        background: var(--red);
+        border: 3px solid var(--ink);
+        border-radius: 999px;
+        box-shadow: 4px 4px 0 var(--ink);
+        transform: rotate(10deg);
+    }
+}
+
+/* ---------- Form fields ---------- */
+html body input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+html body select,
+html body textarea {
+    border: 2px solid var(--ink) !important;
+    border-radius: 8px !important;
+    background: #fff !important;
+    color: var(--ink) !important;
+}
+html body input:focus, html body select:focus, html body textarea:focus {
+    outline: none !important;
+    box-shadow: 3px 3px 0 var(--purple) !important;
+}
+
+/* ---------- Tables ---------- */
+html body thead { background: var(--ink) !important; }
+html body thead th { color: #fff !important; background: transparent !important; font-weight: 800; }
+html body tbody tr:hover { background: #FFF3B0; }
+
+/* ---------- Status and tinted chips (pills) ---------- */
+html body [class*="bg-amber-500/15"], html body [class*="bg-amber-400/20"] { background: #FAC775 !important; color: #412402 !important; }
+html body [class*="bg-sky-500/15"]   { background: #B5D4F4 !important; color: #042C53 !important; }
+html body [class*="bg-emerald-500/15"] { background: #9FE1CB !important; color: #04342C !important; }
+html body [class*="bg-rose-500/15"], html body [class*="bg-rose-500/10"] { background: #F7C1C1 !important; color: #501313 !important; }
+html body [class*="bg-purple-500/15"], html body [class*="bg-purple-100"] { background: var(--lilac) !important; color: var(--ink) !important; }
+
+/* Selected option buttons (e.g. Fakulti / Kolej choice) */
+html body [class*="bg-purple-600/10"], html body [class*="bg-amber-500/10"] {
+    background: var(--lilac) !important;
+    box-shadow: 3px 3px 0 var(--ink) !important;
+}
+
+/* ---------- Modals ---------- */
+html body .fixed.inset-0 > .bg-white,
+html body .fixed.inset-0 .bg-white.rounded-3xl { border: 3px solid var(--ink) !important; box-shadow: 8px 8px 0 var(--ink) !important; }
+
+/* Print keeps a clean white page */
+@media print {
+    html body, html body.bg-slate-50 { background: #fff !important; }
+    html body .bg-white.border { box-shadow: none !important; }
+}

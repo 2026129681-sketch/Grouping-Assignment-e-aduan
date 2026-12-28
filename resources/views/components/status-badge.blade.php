@@ -7,4 +7,4 @@
     ];
     [$cls, $icon] = $map[$status] ?? ['bg-amber-500/15 text-amber-600 dark:text-amber-400', 'fa-clock'];
 @endphp
-<span class="inline-flex items-center gap-1 text-[10px] font-extrabold px-2.5 py-1 rounded-full {{ $cls }}"><i class="fa-solid {{ $icon }}"></i> {{ $status }}</span>
+<span class="inline-flex items-center gap-1 border text-[10px] font-extrabold px-2.5 py-1 rounded-full {{ $cls }}"><i class="fa-solid {{ $icon }}"></i> {{ $status }}</span>
