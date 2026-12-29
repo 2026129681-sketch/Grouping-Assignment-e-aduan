@@ -42,6 +42,15 @@
 
     @yield('content')
 
+    @if (session('approval_popup'))
+        <div id="approval-popup" class="fixed inset-0 z-50 bg-slate-950/75 flex items-center justify-center p-4">
+            <div class="max-w-sm w-full rounded-2xl p-6 text-center space-y-3 bg-white text-slate-900">
+                <h3 class="font-extrabold text-lg">Pendaftaran Diterima</h3>
+                <p class="text-sm">Sila tunggu kelulusan admin sebelum log masuk.</p>
+                <button type="button" onclick="document.getElementById('approval-popup').remove()" class="px-6 py-2 rounded-xl bg-purple-700 text-white font-extrabold">OK</button>
+            </div>
+        </div>
+    @endif
     @if (session('toast'))
         <div id="app-toast" class="fixed bottom-5 right-5 z-50 px-4 py-3 rounded-2xl shadow-2xl text-xs font-extrabold flex items-center gap-2 bg-purple-900 text-white border border-amber-400/30 no-print">
             <i class="fa-solid fa-circle-check text-amber-300"></i>

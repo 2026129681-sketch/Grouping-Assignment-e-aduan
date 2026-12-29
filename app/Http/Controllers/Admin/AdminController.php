@@ -86,6 +86,41 @@ class AdminController extends Controller
         ]);
     }
 
+    // Head admin creates a new admin account (no unit = head admin)
+    public function storeAdmin(Request $request)
+    {
+        $request->merge(['matric_no' => strtoupper(trim((string) $request->input('matric_no')))]);
+
+        $data = $request->validate([
+            'matric_no' => ['required', 'string', 'max:30', 'unique:users,matric_no'],
+            'name'      => ['required', 'string', 'max:255'],
+            'email'     => ['required', 'email', 'max:255', 'unique:users,email'],
+            'phone'     => ['required', 'string', 'max:20'],
+            'unit_id'   => ['nullable', 'exists:units,id'],
+            'password'  => ['required', 'string', 'min:8', 'confirmed'],
+        ]);
+
+        User::create($data + ['role' => 'admin', 'faculty' => 'Bahagian Pengurusan Fasiliti UiTM']);
+
+        return redirect()->route('admin.users')->with('toast', 'Akaun admin berjaya ditambah.');
+    }
+
+    public function approveUser(User $user)
+    {
+        $user->update(['is_approved' => true]);
+
+        return back()->with('toast', 'Akaun diluluskan.');
+    }
+
+    // Only pending accounts can be rejected (deleted)
+    public function rejectUser(User $user)
+    {
+        abort_if($user->is_approved, 403);
+        $user->delete();
+
+        return back()->with('toast', 'Pendaftaran ditolak.');
+    }
+
     // Manage form: change status, assign technician unit, write an official note
     public function update(Request $request, Complaint $complaint)
     {

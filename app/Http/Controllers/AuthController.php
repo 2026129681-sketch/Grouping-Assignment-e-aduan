@@ -39,6 +39,10 @@ class AuthController extends Controller
             return $this->authFail('No. Matrik / Kata Laluan tidak sah bagi peranan yang dipilih.');
         }
 
+        if (! $user->is_approved) {
+            return $this->authFail('Akaun anda masih menunggu kelulusan admin.');
+        }
+
         // Admin accounts must also match the selected unit
         if ($role === 'admin') {
             $selected = $request->input('login_admin_unit', 'all');
@@ -75,7 +79,7 @@ class AuthController extends Controller
         $matric = strtoupper(trim($request->input('reg_matric')));
         $role = $request->input('reg_role');
 
-        $user = User::create([
+        User::create([
             'matric_no' => $matric,
             'name'      => trim($request->input('reg_name')),
             'email'     => strtolower($matric) . ($role === 'staff' ? '@uitm.edu.my' : '@student.uitm.edu.my'),
@@ -83,12 +87,10 @@ class AuthController extends Controller
             'faculty'   => 'Belum dinyatakan',
             'role'      => $role,
             'password'  => $request->input('reg_password'), // hashed by the model cast
+            'is_approved' => false,
         ]);
 
-        Auth::login($user);
-        $request->session()->regenerate();
-
-        return redirect()->route('dashboard')->with('toast', 'Akaun berjaya didaftarkan. Selamat datang!');
+        return redirect()->route('home')->with('approval_popup', true);
     }
 
     public function logout(Request $request): RedirectResponse

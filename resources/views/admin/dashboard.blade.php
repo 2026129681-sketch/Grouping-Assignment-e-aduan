@@ -13,6 +13,10 @@
                     <a href="{{ route('complaints.export', request()->query()) }}" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold flex items-center gap-2 no-print"><i class="fa-solid fa-file-pdf"></i> Eksport Laporan (PDF)</a>
                 </div>
 
+                @php $overdue = \App\Models\Complaint::whereIn('status', ['Pending', 'In Progress'])->get()->filter->is_overdue->count(); @endphp
+                @if ($overdue)
+                    <div class="p-4 rounded-2xl bg-red-600 text-white text-sm font-extrabold">Amaran: {{ $overdue }} aduan telah melepasi tempoh SLA.</div>
+                @endif
                 <!-- 5 KPI Cards -->
                 <div class="grid grid-cols-2 lg:grid-cols-5 gap-3">
                     <div class="bg-white dark:bg-[#161229] p-4 rounded-2xl border border-slate-200 dark:border-slate-800">
@@ -133,7 +137,7 @@
                             @foreach ($filteredAdmin as $c)
                                 <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
                                     <td class="py-3.5 px-4 align-top">
-                                        <span class="font-mono font-extrabold text-purple-700 dark:text-amber-400">{{ $c->reference_no }}</span>
+                                        <span class="font-mono font-extrabold text-purple-700 dark:text-amber-400">{{ $c->reference_no }}</span> @if ($c->is_overdue)<span class="px-2 py-0.5 rounded-full bg-red-600 text-white text-[10px] font-extrabold">LEWAT SLA</span>@endif
                                         <p class="text-[10px] text-slate-400 mt-0.5">{{ $c->submitted_at_label }}</p>
                                     </td>
                                     <td class="py-3.5 px-4 align-top">

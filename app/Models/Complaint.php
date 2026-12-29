@@ -109,6 +109,21 @@ class Complaint extends Model
             ?? 'Aduan diterima dan menunggu semakan pegawai fasiliti.';
     }
 
+    // SLA target: Kritikal 4 hours, Segera 24 hours, Biasa 3 working days
+    public function getDueAtAttribute()
+    {
+        return match ($this->priority) {
+            'Kritikal' => $this->created_at->copy()->addHours(4),
+            'Segera'   => $this->created_at->copy()->addHours(24),
+            default    => $this->created_at->copy()->addWeekdays(3),
+        };
+    }
+
+    public function getIsOverdueAttribute(): bool
+    {
+        return in_array($this->status, ['Pending', 'In Progress']) && now()->greaterThan($this->due_at);
+    }
+
     /* ---------------- Query scopes ---------------- */
 
     // Search by reference, title, room, complainant, location or technician

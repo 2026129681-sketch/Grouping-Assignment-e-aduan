@@ -19,6 +19,22 @@
                 <p>{{ $detItem->description }}</p>
                 <p class="text-[11px] text-purple-600 font-bold pt-1">Lampiran: {{ $detItem->attachment_name }}</p>
             </div>
+            @php
+                $step = ['Pending' => 0, 'In Progress' => 1, 'Resolved' => 2, 'Rejected' => 2][$detItem->status] ?? 0;
+                $labels = ['Dihantar', 'Dalam Tindakan', $detItem->status === 'Rejected' ? 'Ditolak' : 'Selesai'];
+            @endphp
+            <div class="flex gap-2 text-[11px] font-extrabold text-center">
+                @foreach ($labels as $k => $label)
+                    <div class="flex-1 pt-2 border-t-4 {{ $k <= $step ? 'border-purple-600 text-purple-600' : 'border-slate-300 text-slate-400' }}">{{ $label }}</div>
+                @endforeach
+            </div>
+            <div class="text-[11px] space-y-1 max-h-28 overflow-y-auto">
+                <p>{{ $detItem->submitted_at_label }}: Aduan dihantar</p>
+                @foreach ($detItem->responses->sortBy('created_at') as $r)
+                    <p>{{ $r->created_at->format('d M Y, h:i A') }}: {{ $r->remarks }}</p>
+                @endforeach
+                <p class="font-bold {{ $detItem->is_overdue ? 'text-red-600' : '' }}">Sasaran SLA: {{ $detItem->due_at->format('d M Y, h:i A') }}{{ $detItem->is_overdue ? ' (LEWAT)' : '' }}</p>
+            </div>
             <div class="p-3.5 rounded-xl bg-purple-500/10 border border-purple-500/20 text-xs">
                 <span class="text-[10px] text-purple-600 font-extrabold uppercase">Catatan Admin:</span>
                 <p class="font-semibold mt-0.5">{{ $detItem->admin_note }}</p>

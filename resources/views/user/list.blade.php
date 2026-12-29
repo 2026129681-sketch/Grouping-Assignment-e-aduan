@@ -33,7 +33,7 @@
                         <div class="bg-white dark:bg-[#161229] p-5 rounded-2xl border border-slate-200 dark:border-slate-800 flex flex-col justify-between gap-4">
                             <div class="space-y-2">
                                 <div class="flex items-center justify-between gap-2">
-                                    <span class="font-mono text-xs font-extrabold text-purple-700 dark:text-amber-400">{{ $c->reference_no }}</span>
+                                    <span class="font-mono text-xs font-extrabold text-purple-700 dark:text-amber-400">{{ $c->reference_no }}</span> @if ($c->is_overdue)<span class="px-2 py-0.5 rounded-full bg-red-600 text-white text-[10px] font-extrabold">LEWAT SLA</span>@endif
                                     <x-status-badge :status="$c->status" />
                                 </div>
                                 <h3 class="font-extrabold text-sm">{{ $c->title }}</h3>

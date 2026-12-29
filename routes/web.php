@@ -47,6 +47,9 @@ Route::middleware('auth')->group(function () {
         Route::middleware('role:head')->group(function () {
             Route::get('/', [AdminController::class, 'dashboard'])->name('dashboard');
             Route::get('/users', [AdminController::class, 'users'])->name('users');
+            Route::post('/users', [AdminController::class, 'storeAdmin'])->name('users.store');
+            Route::patch('/users/{user}/approve', [AdminController::class, 'approveUser'])->name('users.approve');
+            Route::delete('/users/{user}/reject', [AdminController::class, 'rejectUser'])->name('users.reject');
             Route::patch('/complaints/{complaint}', [AdminController::class, 'update'])->name('complaints.update');
             Route::post('/complaints/{complaint}/complete', [AdminController::class, 'complete'])->name('complaints.complete');
         });

@@ -23,7 +23,21 @@
                                 @foreach ($users as $u)
                                     <tr>
                                         <td class="py-3 px-4 font-mono font-bold text-purple-700">{{ $u->matric_no }}</td>
-                                        <td class="py-3 px-4 font-bold">{{ $u->name }}</td>
+                                        <td class="py-3 px-4 font-bold">{{ $u->name }}
+                                            @unless ($u->is_approved)
+                                                <div class="mt-1 flex items-center gap-2">
+                                                    <span class="text-amber-600">Menunggu</span>
+                                                <form method="POST" action="{{ route('admin.users.approve', $u) }}">
+                                                    @csrf @method('PATCH')
+                                                    <button type="submit" class="px-2 py-1 rounded-lg text-white font-bold bg-emerald-600">Lulus</button>
+                                                </form>
+                                                <form method="POST" action="{{ route('admin.users.reject', $u) }}">
+                                                    @csrf @method('DELETE')
+                                                    <button type="submit" class="px-2 py-1 rounded-lg text-white font-bold bg-red-600">Tolak</button>
+                                                </form>
+                                                </div>
+                                            @endunless
+                                        </td>
                                         <td class="py-3 px-4 uppercase text-[10px] font-extrabold">{{ $u->role }}</td>
                                         <td class="py-3 px-4 text-slate-500">{{ $u->phone }}</td>
                                     </tr>
@@ -44,6 +58,26 @@
                         @endforeach
                     </div>
                 </div>
+                <form method="POST" action="{{ route('admin.users.store') }}" class="bg-white dark:bg-[#161229] rounded-2xl border border-slate-200 dark:border-slate-800 p-5 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                    @csrf
+                    <h3 class="sm:col-span-2 font-extrabold uppercase text-slate-400">Tambah Admin</h3>
+                    @if ($errors->any())
+                        <p class="sm:col-span-2 text-red-600 font-bold">{{ $errors->first() }}</p>
+                    @endif
+                    <input name="matric_no" type="text" value="{{ old('matric_no') }}" placeholder="No. Staf (cth: ADM002)" required class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 dark:bg-slate-950">
+                    <input name="name" type="text" value="{{ old('name') }}" placeholder="Nama Penuh" required class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 dark:bg-slate-950">
+                    <input name="email" type="email" value="{{ old('email') }}" placeholder="Emel" required class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 dark:bg-slate-950">
+                    <input name="phone" type="tel" value="{{ old('phone') }}" placeholder="No. Telefon" required class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 dark:bg-slate-950">
+                    <input name="password" type="password" value="" placeholder="Kata Laluan (min. 8)" required class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 dark:bg-slate-950">
+                    <input name="password_confirmation" type="password" value="" placeholder="Sahkan Kata Laluan" required class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 dark:bg-slate-950">
+                    <select name="unit_id" class="sm:col-span-2 w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 dark:bg-slate-950">
+                        <option value="">Ketua Admin (semua unit)</option>
+                        @foreach ($units as $t)
+                            <option value="{{ $t->id }}" @selected(old('unit_id') == $t->id)>{{ $t->name }}</option>
+                        @endforeach
+                    </select>
+                    <button type="submit" class="sm:col-span-2 py-2.5 rounded-xl bg-purple-700 text-white font-extrabold">Tambah Akaun Admin</button>
+                </form>
             </section>
 </main>
 </div>
